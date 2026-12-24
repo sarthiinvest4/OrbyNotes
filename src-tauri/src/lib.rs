@@ -2294,9 +2294,9 @@ async fn run_hybrid_research(
     folder: Option<String>,
     tag: Option<String>,
     top_k: Option<usize>,
-    semantic_weight: Option<f32>,
-    keyword_weight: Option<f32>,
-    min_score: Option<f32>,
+    semantic_weight: Option<f64>,
+    keyword_weight: Option<f64>,
+    min_score: Option<f64>,
 ) -> Result<HybridResearchResponse, String> {
     check_8gb_ai_concurrency(&state)?;
     state.rag_generation_cancel.store(false, Ordering::SeqCst);

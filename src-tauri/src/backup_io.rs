@@ -290,6 +290,7 @@ pub fn restore_backup(
         backup
             .run_to_completion(16, Duration::from_millis(5), None)
             .map_err(|e| format!("SQLite restore failed: {e}"))?;
+        drop(backup);
         migrations::run_migrations(&mut dst_conn)?;
     }
 
@@ -477,10 +478,12 @@ pub fn export_notes(
             let mut stmt = conn
                 .prepare("SELECT id FROM notes WHERE deleted_at IS NULL ORDER BY updated_at DESC")
                 .map_err(|e| format!("Failed listing notes for export: {e}"))?;
-            stmt.query_map([], |r| r.get(0))
+            let rows: Vec<String> = stmt
+                .query_map([], |r| r.get(0))
                 .map_err(|e| format!("Export query error: {e}"))?
                 .filter_map(Result::ok)
-                .collect()
+                .collect();
+            rows
         }
     };
 

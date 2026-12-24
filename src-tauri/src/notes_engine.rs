@@ -961,22 +961,17 @@ pub fn list_tags(conn: &Connection, search: Option<&str>) -> Result<Vec<TagRecor
     };
 
     let mut stmt = conn.prepare(sql).map_err(|e| format!("Tags query failed: {e}"))?;
+    let mapper = |r: &rusqlite::Row<'_>| -> rusqlite::Result<TagRecord> {
+        Ok(TagRecord {
+            id: r.get(0)?,
+            name: r.get(1)?,
+            note_count: r.get(2)?,
+        })
+    };
     let rows = if q.is_empty() {
-        stmt.query_map([], |r| {
-            Ok(TagRecord {
-                id: r.get(0)?,
-                name: r.get(1)?,
-                note_count: r.get(2)?,
-            })
-        })
+        stmt.query_map([], mapper)
     } else {
-        stmt.query_map(params![format!("%{q}%")], |r| {
-            Ok(TagRecord {
-                id: r.get(0)?,
-                name: r.get(1)?,
-                note_count: r.get(2)?,
-            })
-        })
+        stmt.query_map(params![format!("%{q}%")], mapper)
     }
     .map_err(|e| format!("Failed reading tags: {e}"))?;
 

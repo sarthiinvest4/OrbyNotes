@@ -574,10 +574,12 @@ pub fn search_vault_documents(
                  ORDER BY vd.updated_at DESC LIMIT ?7 OFFSET ?8",
             )
             .map_err(|e| e.to_string())?;
-        stmt.query_map(params![fts_q, inc_arch, cat, fid, ext, exp_only, limit, offset], |r| r.get(0))
+        let rows: Vec<String> = stmt
+            .query_map(params![fts_q, inc_arch, cat, fid, ext, exp_only, limit, offset], |r| r.get(0))
             .map_err(|e| e.to_string())?
             .filter_map(Result::ok)
-            .collect()
+            .collect();
+        rows
     } else {
         let mut stmt = conn
             .prepare(
@@ -591,10 +593,12 @@ pub fn search_vault_documents(
                  ORDER BY vd.is_favorite DESC, vd.updated_at DESC LIMIT ?6 OFFSET ?7",
             )
             .map_err(|e| e.to_string())?;
-        stmt.query_map(params![inc_arch, cat, fid, ext, exp_only, limit, offset], |r| r.get(0))
+        let rows: Vec<String> = stmt
+            .query_map(params![inc_arch, cat, fid, ext, exp_only, limit, offset], |r| r.get(0))
             .map_err(|e| e.to_string())?
             .filter_map(Result::ok)
-            .collect()
+            .collect();
+        rows
     };
 
     Ok(ids
@@ -606,25 +610,36 @@ pub fn search_vault_documents(
 pub fn update_vault_document(
     conn: &Connection,
     vault_doc_id: &str,
-    title: &str,
-    category: &str,
-    description: &str,
+    title: Option<&str>,
+    category: Option<&str>,
+    description: Option<&str>,
     folder_id: Option<&str>,
-    is_favorite: bool,
+    is_favorite: Option<bool>,
     plain_text_override: Option<&str>,
 ) -> Result<VaultDocumentDetail, String> {
     let now = now_iso();
+    let clean_title = title.map(str::trim).filter(|s| !s.is_empty());
+    let clean_cat = category.map(str::trim).filter(|s| !s.is_empty());
+    let clean_desc = description.map(str::trim);
+    let clean_folder = folder_id.map(str::trim).filter(|s| !s.is_empty());
+    let fav_val = is_favorite.map(|b| if b { 1_i64 } else { 0_i64 });
     conn.execute(
         "UPDATE vault_documents
-         SET title = ?1, category = ?2, category_approved = 1, description = ?3, folder_id = ?4,
-             is_favorite = ?5, plain_text_cache = COALESCE(?6, plain_text_cache), updated_at = ?7
+         SET title = COALESCE(?1, title),
+             category = COALESCE(?2, category),
+             category_approved = CASE WHEN ?2 IS NOT NULL THEN 1 ELSE category_approved END,
+             description = COALESCE(?3, description),
+             folder_id = COALESCE(?4, folder_id),
+             is_favorite = COALESCE(?5, is_favorite),
+             plain_text_cache = COALESCE(?6, plain_text_cache),
+             updated_at = ?7
          WHERE id = ?8",
         params![
-            title.trim(),
-            category.trim(),
-            description.trim(),
-            folder_id.map(str::trim).filter(|s| !s.is_empty()),
-            if is_favorite { 1 } else { 0 },
+            clean_title,
+            clean_cat,
+            clean_desc,
+            clean_folder,
+            fav_val,
             plain_text_override,
             now,
             vault_doc_id.trim()

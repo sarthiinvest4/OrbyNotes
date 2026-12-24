@@ -1010,9 +1010,12 @@ pub fn explore_knowledge(
                  LIMIT ?2",
             )
             .map_err(|e| e.to_string())?;
-        stmt.query_map(params![fts_q, lim], |r| r.get::<_, String>(0))
+        let ids: Vec<String> = stmt
+            .query_map(params![fts_q, lim], |r| r.get::<_, String>(0))
             .map_err(|e| e.to_string())?
             .filter_map(Result::ok)
+            .collect();
+        ids.into_iter()
             .filter_map(|id| get_entity_by_id(conn, &id).ok())
             .collect()
     } else {

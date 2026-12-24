@@ -654,13 +654,15 @@ pub fn search_tasks(conn: &Connection, f: &TaskSearchFilter) -> Result<Vec<TaskR
                  LIMIT ?10 OFFSET ?11",
             )
             .map_err(|e| e.to_string())?;
-        stmt.query_map(
-            params![fts_q, inc_del, inc_arch, inc_drafts, drafts_only, st, pr, pid, gid, limit, offset],
-            |r| r.get(0),
-        )
-        .map_err(|e| e.to_string())?
-        .filter_map(Result::ok)
-        .collect()
+        let rows: Vec<String> = stmt
+            .query_map(
+                params![fts_q, inc_del, inc_arch, inc_drafts, drafts_only, st, pr, pid, gid, limit, offset],
+                |r| r.get(0),
+            )
+            .map_err(|e| e.to_string())?
+            .filter_map(Result::ok)
+            .collect();
+        rows
     } else {
         let mut stmt = conn
             .prepare(
@@ -677,13 +679,15 @@ pub fn search_tasks(conn: &Connection, f: &TaskSearchFilter) -> Result<Vec<TaskR
                  LIMIT ?9 OFFSET ?10",
             )
             .map_err(|e| e.to_string())?;
-        stmt.query_map(
-            params![inc_del, inc_arch, inc_drafts, drafts_only, st, pr, pid, gid, limit, offset],
-            |r| r.get(0),
-        )
-        .map_err(|e| e.to_string())?
-        .filter_map(Result::ok)
-        .collect()
+        let rows: Vec<String> = stmt
+            .query_map(
+                params![inc_del, inc_arch, inc_drafts, drafts_only, st, pr, pid, gid, limit, offset],
+                |r| r.get(0),
+            )
+            .map_err(|e| e.to_string())?
+            .filter_map(Result::ok)
+            .collect();
+        rows
     };
 
     Ok(ids.into_iter().filter_map(|id| get_task_by_id(conn, &id).ok()).collect())
@@ -1177,7 +1181,7 @@ pub fn create_calendar_event(
         end_at: end_at.trim().to_string(),
         is_all_day,
         recurrence_rule: recurrence_rule.map(str::to_string),
-        timezone_offset_mins,
+        timezone_offset_mins: tz_offset_mins,
         linked_task_id: linked_task_id.map(str::to_string),
         linked_project_id: linked_project_id.map(str::to_string),
         has_conflict: false,
@@ -1495,7 +1499,7 @@ pub fn create_reminder(
         remind_at: remind_at.trim().to_string(),
         snoozed_until: None,
         status: "scheduled".to_string(),
-        timezone_offset_mins,
+        timezone_offset_mins: tz_offset_mins,
         created_at: now,
     })
 }
