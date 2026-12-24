@@ -1,0 +1,12 @@
+<svg width="360" height="84" viewBox="0 0 360 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="1" y="1" width="358" height="82" rx="14" fill="#F4F7FB" stroke="#CBD7E8" stroke-width="1.5"/>
+  <g transform="translate(14,10)">
+    <rect x="4" y="4" width="56" height="56" rx="15" fill="#FFFFFF" stroke="#CBD7E8" stroke-width="2"/>
+    <ellipse cx="32" cy="32" rx="19" ry="10.5" transform="rotate(-28 32 32)" stroke="#1685FF" stroke-width="3.6" stroke-linecap="round"/>
+    <ellipse cx="32" cy="32" rx="19" ry="10.5" transform="rotate(28 32 32)" stroke="#00D4FF" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="32" cy="32" r="5.4" fill="#070D1B"/>
+    <circle cx="48.5" cy="23.5" r="3" fill="#00D4FF"/>
+  </g>
+  <text x="90" y="40" fill="#070D1B" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700">OrbyNotes</text>
+  <text x="90" y="60" fill="#3E506E" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="500">Capture • Organize • Learn • Achieve</text>
+</svg>

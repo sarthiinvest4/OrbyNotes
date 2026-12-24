@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: orbynotes_sync
+      POSTGRES_USER: orbynotes
+      POSTGRES_PASSWORD: ${ORBY_PG_PASSWORD:-change_me_in_production}
+    volumes:
+      - pg_sync_data:/var/lib/postgresql/data
+      - ../database/001_sync_server.sql:/docker-entrypoint-initdb.d/001_sync_server.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U orbynotes -d orbynotes_sync"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  sync-server:
+    build:
+      context: ../../services/sync-server
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://orbynotes:${ORBY_PG_PASSWORD:-change_me_in_production}@postgres:5432/orbynotes_sync
+      BIND_ADDR: 0.0.0.0:8443
+      ORBY_SYNC_RATE_LIMIT_PER_MIN: "180"
+    ports:
+      - "8443:8443"
+
+volumes:
+  pg_sync_data:

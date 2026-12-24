@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+dist/
+src-tauri/target/
+target/
+
+# Flutter generated files
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/build/
+**/coverage/
+
+# Android generated files
+**/.gradle/
+**/local.properties
+**/*.jks
+**/*.keystore
+
+# Local runtime data
+data/*.db
+data/*.db-wal
+data/*.db-shm
+backups/*
+!backups/.gitkeep
+
+# Local AI models
+models/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db

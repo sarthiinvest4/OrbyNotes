@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "brand": {
+    "name": "OrbyNotes",
+    "tagline": "Capture • Organize • Learn • Achieve"
+  },
+  "themes": {
+    "dark": {
+      "bgPrimary": "#070D1B",
+      "bgSecondary": "#0D172B",
+      "surfacePrimary": "#111E36",
+      "surfaceSecondary": "#172541",
+      "border": "#243758",
+      "primaryBlue": "#1685FF",
+      "electricCyan": "#00D4FF",
+      "purple": "#9B72FF",
+      "successGreen": "#20D6A0",
+      "warningAmber": "#FFB547",
+      "errorRed": "#FF5D73",
+      "textPrimary": "#F4F7FF",
+      "textSecondary": "#A9B9D3",
+      "textMuted": "#71829E"
+    },
+    "light": {
+      "bgPrimary": "#F4F7FB",
+      "bgSecondary": "#EAF0F8",
+      "surfacePrimary": "#FFFFFF",
+      "surfaceSecondary": "#F8FAFD",
+      "border": "#CBD7E8",
+      "primaryBlue": "#0F6FE0",
+      "electricCyan": "#0099C8",
+      "purple": "#734AE8",
+      "successGreen": "#0E9F72",
+      "warningAmber": "#C97A0C",
+      "errorRed": "#DC2F4A",
+      "textPrimary": "#0D172B",
+      "textSecondary": "#3E506E",
+      "textMuted": "#64748B"
+    }
+  },
+  "typography": {
+    "fontFamily": "\"Inter\", \"Noto Sans\", \"Noto Sans Devanagari\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+    "monoFamily": "\"JetBrains Mono\", \"Cascadia Code\", Consolas, monospace",
+    "scale": {
+      "display": { "sizePx": 28, "weight": 700, "lineHeight": 1.2 },
+      "pageTitle": { "sizePx": 22, "weight": 700, "lineHeight": 1.28 },
+      "sectionHeading": { "sizePx": 16, "weight": 600, "lineHeight": 1.35 },
+      "cardTitle": { "sizePx": 14, "weight": 600, "lineHeight": 1.4 },
+      "body": { "sizePx": 13.5, "weight": 400, "lineHeight": 1.55 },
+      "secondaryText": { "sizePx": 12.5, "weight": 400, "lineHeight": 1.5 },
+      "caption": { "sizePx": 11.5, "weight": 500, "lineHeight": 1.4 },
+      "buttonLabel": { "sizePx": 12.5, "weight": 600, "lineHeight": 1.2 },
+      "numericMetric": { "sizePx": 22, "weight": 700, "lineHeight": 1.15 }
+    }
+  },
+  "radii": {
+    "sm": 6,
+    "md": 10,
+    "lg": 14,
+    "xl": 18,
+    "pill": 999
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_version": 1,
+  "product": "OrbyNotes",
+  "encryption": {
+    "kdf": "Argon2id",
+    "kdf_params": {
+      "memory_kib": 65536,
+      "iterations": 3,
+      "parallelism": 1,
+      "output_bytes": 32
+    },
+    "aead": "XChaCha20-Poly1305",
+    "nonce_bytes": 24,
+    "aad_format": "orbynotes:v1:{entity_type}:{entity_id}:{lamport_clock}:{device_id}",
+    "key_separation": {
+      "auth_token": "Dedicated server bearer/refresh token stored in OS keychain/Credential Manager",
+      "master_key": "Derived locally from passphrase or generated 256-bit CSPRNG key; never transmitted to sync server"
+    }
+  },
+  "entities": [
+    { "type": "note", "table": "notes", "conflict_policy": "version_vector_preserve_conflict_copy", "include_binary": false },
+    { "type": "folder", "table": "folders", "conflict_policy": "lww_hlc", "include_binary": false },
+    { "type": "tag", "table": "tags", "conflict_policy": "union_merge", "include_binary": false },
+    { "type": "note_link", "table": "note_links", "conflict_policy": "union_merge", "include_binary": false },
+    { "type": "task", "table": "tasks", "conflict_policy": "field_lww_hlc", "include_binary": false },
+    { "type": "project", "table": "projects", "conflict_policy": "lww_hlc", "include_binary": false },
+    { "type": "goal", "table": "goals", "conflict_policy": "lww_hlc", "include_binary": false },
+    { "type": "calendar_event", "table": "calendar_events", "conflict_policy": "field_lww_hlc", "include_binary": false },
+    { "type": "habit", "table": "habits", "conflict_policy": "union_log_merge", "include_binary": false },
+    { "type": "flashcard", "table": "flashcards", "conflict_policy": "srs_monotonic_merge", "include_binary": false },
+    { "type": "study_session", "table": "study_sessions", "conflict_policy": "append_only_id", "include_binary": false },
+    { "type": "knowledge_entity", "table": "knowledge_entities", "conflict_policy": "lww_hlc", "include_binary": false },
+    { "type": "knowledge_relationship", "table": "knowledge_relationships", "conflict_policy": "union_merge", "include_binary": false },
+    { "type": "finance_account", "table": "fin_accounts", "conflict_policy": "manual_review_on_divergence", "include_binary": false },
+    { "type": "finance_transaction", "table": "fin_transactions", "conflict_policy": "append_or_conflict_copy", "include_binary": false },
+    { "type": "finance_budget", "table": "fin_budgets", "conflict_policy": "lww_hlc", "include_binary": false },
+    { "type": "vault_document", "table": "vault_documents", "conflict_policy": "version_branch_preserve", "include_binary": true }
+  ],
+  "sync_exclusions": [
+    "rag_vector_indexes",
+    "ollama_local_models",
+    "whisper_local_models",
+    "tesseract_temp_renders",
+    "plaintext_master_keys"
+  ]
+}
