@@ -415,7 +415,9 @@ fn collect_all_active_sources(
                 )
                 .map_err(|e| format!("Transcript segments scan failed: {e}"))?;
             let segs: Vec<(i64, i64, String)> = seg_stmt
-                .query_map(params![rec_id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))
+                .query_map(params![rec_id], |r| -> rusqlite::Result<(i64, i64, String)> {
+                    Ok((r.get::<_, i64>(0)?, r.get::<_, i64>(1)?, r.get::<_, String>(2)?))
+                })
                 .map_err(|e| format!("Transcript segment map failed: {e}"))?
                 .filter_map(Result::ok)
                 .filter(|(_, _, txt)| !txt.trim().is_empty())
