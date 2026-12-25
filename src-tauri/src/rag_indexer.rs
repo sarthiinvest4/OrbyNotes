@@ -358,7 +358,9 @@ fn collect_all_active_sources(
                 )
                 .map_err(|e| format!("Document pages scan failed: {e}"))?;
             let page_rows: Vec<(i64, String)> = page_stmt
-                .query_map(params![doc_id], |r| Ok((r.get(0)?, r.get(1)?)))
+                .query_map(params![doc_id], |r| -> rusqlite::Result<(i64, String)> {
+                    Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?))
+                })
                 .map_err(|e| format!("Document page map failed: {e}"))?
                 .filter_map(Result::ok)
                 .filter(|(_, txt)| !txt.trim().is_empty())
