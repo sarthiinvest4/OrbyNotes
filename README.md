@@ -107,3 +107,26 @@ python scripts/verify_ollama.py
 - **Linker (`link.exe`) error during `cargo check`:** Install Visual Studio Build Tools with the C++ desktop workload.
 - **Ollama shows "Not Running":** Start `ollama serve` locally; OrbyNotes never blocks startup if Ollama is offline.
 - **Whisper / OCR shows "Not Configured":** Install the binaries/models above and click **Refresh** in the OrbyNotes header.
+
+---
+
+## Downloads
+
+- **Releases:** Official installers will be published on the [GitHub Releases](https://github.com/sarthiinvest4/OrbyNotes/releases) page.
+- **CI Test Artifacts:** Development and CI build artifacts are currently available under the repository's **Actions** tab.
+
+---
+
+## Code Signing Policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+- **Automated Builds:** Official Windows installers are built and submitted for signing automatically via GitHub Actions (`.github/workflows/windows-ci.yml`) from `main`.
+- **Privacy & Security:** OrbyNotes is local-first and offline-capable; it stores notes, databases, and Vault metadata locally on your device and does not automatically upload personal notes or documents to external servers.
+
+---
+
+## License
+
+OrbyNotes is licensed under the **Apache-2.0** license. See [LICENSE](LICENSE) in the repository root for the full text.
+
